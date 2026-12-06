@@ -55,9 +55,18 @@ if ! TOPDIR="$(git rev-parse --show-toplevel)"; then
   log_fatal 'not a git repository'
 fi
 
+# In a linked worktree, name the target after the main worktree so that the
+# directory doesn't nest like foo@feature-xxx@feature-yyy.
+# (The first entry may not be a work tree: bare repository, submodule.)
+MAIN_DIR="$(git worktree list --porcelain | sed -n '1s/^worktree //p')"
+if [ -n "$MAIN_DIR" ] && [ "$(git -C "$MAIN_DIR" rev-parse --is-inside-work-tree 2>/dev/null)" = true ]; then
+  TOPDIR="$MAIN_DIR"
+fi
+
+# Don't cd to $TOPDIR: HEAD (the default start point of -b) must stay the
+# one of the current worktree.
 TOPNAME="$(basename "$TOPDIR")"
-cd "$TOPDIR"
-TARGET_DIR="../${TOPNAME}@${BRANCH_NAME_SAFE}"
+TARGET_DIR="$(dirname "$TOPDIR")/${TOPNAME}@${BRANCH_NAME_SAFE}"
 
 if [ -d "$TARGET_DIR" ]; then
   log_fatal "target directory already exists: $TARGET_DIR"
