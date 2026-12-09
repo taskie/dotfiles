@@ -3,4 +3,5 @@ local/*
 distribute/*
 bin/polkadot*
 entry.yml
+entry.auto.yml*
 layers.txt

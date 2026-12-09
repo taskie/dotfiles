@@ -1,3 +1,7 @@
+entries:
+  - path: entry.auto.yml
+    optional: true
+  - entry.yml
 components:
   - public
   - path: private
