@@ -7,7 +7,7 @@
 (setq-default indent-tabs-mode nil)
 
 ;; ファイルを開いたときに前回のカーソル位置を復元
-(setq-default save-place t)
+(save-place-mode 1)
 
 ;; バックアップファイルを作成しない
 (setq-default make-backup-files nil)

@@ -22,5 +22,8 @@
     (insert clipboard-text)
     (message "Pasted from clipboard (pbpaste)")))
 
-(global-set-key (kbd "C-c c") 'pbcopy)
-(global-set-key (kbd "C-c v") 'pbpaste)
+;; pbcopy と pbpaste は macOS に標準で入っていて、WSL では dotfiles が ~/.local/bin に置く。
+;; どちらもない環境ではキーを割り当てない
+(when (and (executable-find "pbcopy") (executable-find "pbpaste"))
+  (global-set-key (kbd "C-c c") 'pbcopy)
+  (global-set-key (kbd "C-c v") 'pbpaste))

@@ -3,12 +3,15 @@
 
   (defvar installing-package-list
     '(
+      ;; Emacs 29 からは同梱されているので、Emacs 28 でだけ入る
+      use-package
+
       diminish
       popup
 
       counsel
       ivy
-      ivy-hydrax
+      ivy-hydra
       swiper
 
       magit

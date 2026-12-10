@@ -17,6 +17,3 @@
 
 ;; ファイルを開く際の文字コード自動判定で UTF-8 を最優先に設定
 (prefer-coding-system 'utf-8)
-
-;; East Asian Ambiguous Width 文字を半角幅として扱う
-(setq east-asian-ambiguous-width 1)

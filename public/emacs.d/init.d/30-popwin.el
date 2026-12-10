@@ -4,8 +4,9 @@
   :ensure nil
   :if (package-installed-p 'popwin)
   :config
-  ;; すべてのバッファ表示に popwin を使用
-  (setq display-buffer-function 'popwin:display-buffer)
+  ;; popwin:special-display-config に合うバッファを popwin で表示する
+  ;; （以前の display-buffer-function は Emacs 24 で廃止され、29 で削除された）
+  (popwin-mode 1)
 
   ;; 大きな画面では横分割、小さな画面では縦分割にする
   (defun popwin-auto-set-popup-window-position ()

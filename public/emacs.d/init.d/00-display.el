@@ -5,20 +5,14 @@
  '(highlight ((t (:background "#222" :foreground unspecified))))
  '(show-paren-match ((t (:background "#666" :foreground unspecified)))))
 
-;; 行列番号表示
-(line-number-mode 1)
+;; 列番号表示（行番号はデフォルトで表示される）
 (column-number-mode 1)
 
 ;; 行強調表示
 (global-hl-line-mode 1)
 
-;; 対括弧強調表示
-(show-paren-mode t)
+;; 対括弧強調表示（show-paren-mode は Emacs 28 からデフォルトで有効）
 (setq show-paren-delay 0)
-
-;; 行番号表示
-; (global-linum-mode t)
-(setq linum-format "%4d ")
 
 ;; 起動画面
 (setq inhibit-startup-screen t)
