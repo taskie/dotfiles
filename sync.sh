@@ -97,7 +97,7 @@ if [ ! -f entry.yml ]; then
 fi
 
 POLKADOT="${POLKADOT:-}"
-POLKADOT_VERSION=0.1.0
+POLKADOT_VERSION=0.2.0
 OS="$(uname)"
 ARCH="$(uname -m)"
 
@@ -128,6 +128,8 @@ if [ "$POLKADOT" = bin/polkadot ] && [ ! -f bin/polkadot ]; then
             : ;;
         x86_64)
             ARCH=amd64 ;;
+        aarch64)
+            ARCH=arm64 ;;
         *)
             printf 'please input arch (amd64, arm64)> ' >&2
             read -r ARCH ;;
