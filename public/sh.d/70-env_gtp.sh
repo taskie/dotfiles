@@ -23,12 +23,7 @@ export NVM_DIR="${HOME}/.nvm"
 {{end}}
 
 {{if .go}}
-{{if .goroot}}
-export GOROOT="{{.goroot}}"
-export PATH="${GOROOT}/bin:${PATH}"
-{{end}}
-export GOPATH="${HOME}/go"
-export PATH="${GOPATH}/bin:${PATH}"
+export PATH="${HOME}/go/bin:${PATH}"
 {{end}}
 
 {{if .cargo}}

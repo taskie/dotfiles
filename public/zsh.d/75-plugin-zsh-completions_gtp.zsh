@@ -1,6 +1,4 @@
-if [[ -f "{{.dotfiles}}/submodules/zsh-completions/zsh-completions.plugin.zsh" ]]; then
-    source "{{.dotfiles}}/submodules/zsh-completions/zsh-completions.plugin.zsh"
-fi
+# zsh-completions は 35-zsh-comp_gtp.zsh で compinit より前に fpath に足す
 
 # 【zsh】g=git, d=docker,k=kubectlのような一文字aliasに補完をキかせる - Qiita 
 # https://qiita.com/2357gi/items/e4744ccecccf0bfb7137

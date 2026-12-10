@@ -33,9 +33,6 @@ glow:
   - type: exec
 go:
   - type: exec
-goroot:
-  - type: env
-    name: GOROOT
 home:
   - type: env
     name: HOME

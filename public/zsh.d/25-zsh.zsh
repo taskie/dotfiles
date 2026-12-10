@@ -31,7 +31,6 @@ setopt NO_flow_control       # Ctrl+S/Ctrl+Q によるフロー制御を使わ�
 setopt noautoremoveslash     # 最後のスラッシュを自動的に削除しない
 setopt nobeep                # ビープを鳴らさない
 setopt numeric_glob_sort     # ファイル名の展開で辞書順ではなく数値的にソート
-setopt print_eight_bit       # 出力時8ビットを通す
 setopt pushd_ignore_dups     # 同じディレクトリを pushd しない
 
 if [[ -n $TMUX || -n $STY ]]; then

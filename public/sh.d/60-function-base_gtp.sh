@@ -8,8 +8,10 @@ ls_abbrev() {
     local -a ls_cmd=({{if .exa}}{{.exa}} --sort=Name{{else}}ls{{end}})
     # colorize
     ls_cmd+=({{if or .exa (not .mac)}}--color=always{{else}}-G{{end}})
+{{- if not .exa}}
     # -C : Force multi-column output.
-    {{if not .exa}}ls_cmd+=(-C){{end}}
+    ls_cmd+=(-C)
+{{- end}}
     # -F : Append indicator (one of */=>@|) to entries.
     ls_cmd+=(-F)
     local ls_result

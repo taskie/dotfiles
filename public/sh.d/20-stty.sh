@@ -1,3 +1,5 @@
 # === settings ===
 
-stty stop undef
+if [ -t 0 ]; then
+    stty stop undef
+fi

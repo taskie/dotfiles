@@ -6,7 +6,6 @@
 autoload -Uz vcs_info
 autoload -Uz add-zsh-hook
 
-setopt NO_promptcr   # 出力の文字列末尾に改行コードが無い場合でも表示
 setopt prompt_subst  # 色を使う
 
 # left prompt
@@ -117,6 +116,25 @@ function +vi-git-untracked() {
     fi
 }
 
+# デフォルトのブランチ名を表示する
+# origin/HEAD が指すブランチ。なければ main か master のうち、あるほう
+function _git_default_branch() {
+    local ref
+    ref=$(command git symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null)
+    if [[ -n $ref ]]; then
+        print -r -- "${ref#origin/}"
+        return 0
+    fi
+    local branch
+    for branch in main master; do
+        if command git show-ref --quiet --verify "refs/heads/${branch}"; then
+            print -r -- "$branch"
+            return 0
+        fi
+    done
+    return 1
+}
+
 # push していないコミットの件数表示
 #
 # リモートリポジトリに push していないコミットの件数を
@@ -127,15 +145,17 @@ function +vi-git-push-status() {
         return 0
     fi
 
-    if [[ "${hook_com[branch]}" != "master" ]]; then
-        # master ブランチでない場合は何もしない
+    local default
+    default=$(_git_default_branch) || return 0
+    if [[ "${hook_com[branch]}" != "$default" ]]; then
+        # デフォルトのブランチでない場合は何もしない
         return 0
     fi
 
     # push していないコミット数を取得する
     local ahead
     ahead=$(
-        command git rev-list origin/master..master 2>/dev/null \
+        command git rev-list "origin/${default}..${default}" 2>/dev/null \
             | wc -l \
             | tr -d ' '
     )
@@ -148,8 +168,8 @@ function +vi-git-push-status() {
 
 # マージしていない件数表示
 #
-# master 以外のブランチにいる場合に、
-# 現在のブランチ上でまだ master にマージしていないコミットの件数を
+# デフォルトのブランチ以外にいる場合に、
+# 現在のブランチ上でまだデフォルトのブランチにマージしていないコミットの件数を
 # (mN) という形式で misc (%m) に表示
 function +vi-git-nomerge-branch() {
     # zstyle formats, actionformats の2番目のメッセージのみ対象にする
@@ -157,13 +177,15 @@ function +vi-git-nomerge-branch() {
         return 0
     fi
 
-    if [[ "${hook_com[branch]}" == "master" ]]; then
-        # master ブランチの場合は何もしない
+    local default
+    default=$(_git_default_branch) || return 0
+    if [[ "${hook_com[branch]}" == "$default" ]]; then
+        # デフォルトのブランチの場合は何もしない
         return 0
     fi
 
     local nomerged
-    nomerged=$(command git rev-list master..${hook_com[branch]} 2>/dev/null | wc -l | tr -d ' ')
+    nomerged=$(command git rev-list "${default}..${hook_com[branch]}" 2>/dev/null | wc -l | tr -d ' ')
 
     if [[ "$nomerged" -gt 0 ]] ; then
         # misc (%m) に追加
