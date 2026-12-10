@@ -1,8 +1,13 @@
 #!/bin/bash
 set -e
 
-OS=("darwin" "linux" "linux" "linux" "windows")
-ARCH=("amd64" "arm" "386" "amd64" "amd64")
+TARGETS=(
+  linux:amd64
+  linux:arm64
+  darwin:amd64
+  darwin:arm64
+  windows:amd64
+)
 
 echo "input version"
 echo -n "> "
@@ -10,10 +15,10 @@ read VERSION
 
 PKGNAME=$(basename $(pwd))
 
-for (( i = 0; i < ${#OS[@]}; ++i ))
+for TARGET in "${TARGETS[@]}"
 do
-  GOOS=${OS["$i"]}
-  GOARCH=${ARCH["$i"]}
+  GOOS=${TARGET%%:*}
+  GOARCH=${TARGET#*:}
 
   mkdir -p dist
   echo -e "\033[0;32m""[build-crosscompile-env.sh" ${GOOS} ${GOARCH} "] Build...""\033[0m"
