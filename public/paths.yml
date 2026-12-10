@@ -42,6 +42,13 @@ mise:
   - type: exec
 nablex:
   - type: exec
+nanosyntax:  # nano の構文ファイル（Homebrew の Apple Silicon、Intel、Linux の順に探す）
+  - type: dir
+    path: /opt/homebrew/share/nano
+  - type: dir
+    path: /usr/local/share/nano
+  - type: dir
+    path: /usr/share/nano
 nvm:
   - type: dir
     path: ~/.nvm

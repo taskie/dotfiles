@@ -3,12 +3,11 @@
 set autoindent
 set tabsize 4
 set mouse
-set nowrap
 set softwrap
-set smooth
-set morespace
-set cut
+set cutfromcursor
 set multibuffer
+{{- if .nanosyntax}}
 
 # Syntax Highlighting
-include "/usr{{if .bsd}}/local{{end}}/share/nano/*.nanorc"
+include "{{.nanosyntax}}/*.nanorc"
+{{- end}}
