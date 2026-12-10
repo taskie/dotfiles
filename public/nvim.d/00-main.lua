@@ -1,7 +1,6 @@
 -- Search
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
-vim.opt.incsearch = true
 
 -- Indentation
 vim.opt.expandtab = true
@@ -15,18 +14,15 @@ vim.opt.mouse = "a"
 -- Clipboard
 vim.opt.clipboard = "unnamedplus"
 
--- Wildmenu
-vim.opt.wildmenu = true
+-- Command-line completion
 vim.opt.wildmode = "list:full"
 
 -- Matching
 vim.opt.showmatch = true
 vim.opt.matchtime = 1
 
--- Cursor line
+-- Cursor line（色は Neovim 0.10 からのデフォルトの配色に任せる）
 vim.opt.cursorline = true
-vim.api.nvim_set_hl(0, "StatusLine", { ctermfg = "Black", ctermbg = "Gray" })
-vim.api.nvim_set_hl(0, "CursorLine", { ctermbg = 153 })
 
 -- Completion
 vim.opt.completeopt = "menu"
