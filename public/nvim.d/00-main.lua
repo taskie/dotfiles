@@ -12,7 +12,29 @@ vim.opt.shiftwidth = 4
 vim.opt.mouse = "a"
 
 -- Clipboard
-vim.opt.clipboard = "unnamedplus"
+-- ヤンクはクリップボードと共有せず、"+y のときだけ OSC 52 で送る。
+-- "+p は端末からの読み出しを待たず、最後に "+y した内容を貼り付ける
+do
+  local osc52 = require("vim.ui.clipboard.osc52")
+  local yanked = {}
+  local function copy(reg)
+    local send = osc52.copy(reg)
+    return function(lines, regtype)
+      yanked[reg] = { lines, regtype }
+      send(lines)
+    end
+  end
+  local function paste(reg)
+    return function()
+      return yanked[reg] or { {}, "v" }
+    end
+  end
+  vim.g.clipboard = {
+    name = "OSC 52",
+    copy = { ["+"] = copy("+"), ["*"] = copy("*") },
+    paste = { ["+"] = paste("+"), ["*"] = paste("*") },
+  }
+end
 
 -- Command-line completion
 vim.opt.wildmode = "list:full"
