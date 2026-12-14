@@ -1,3 +1,8 @@
-set guifont=Migu\ 1M:h12
+" GTK 版（Linux）と、それ以外（macOS・Windows）でフォントの書き方が違う
+if has('gui_gtk')
+  set guifont=Migu\ 1M\ 12
+else
+  set guifont=Migu\ 1M:h12
+endif
 set linespace=1
 set lines=50 columns=127

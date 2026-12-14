@@ -7,6 +7,9 @@ nnoremap k gk
 nnoremap <Down> gj
 nnoremap <Up>   gk
 
+" Shift_JIS・EUC-JP のファイルも開く。EUC-JP は cp932 の半角カナとしても読めてしまうので先に試す
+set fileencodings=ucs-bom,utf-8,euc-jp,cp932,latin1
+
 " 日本語の行の連結時には空白を入力しない。
 set formatoptions+=mM
 
