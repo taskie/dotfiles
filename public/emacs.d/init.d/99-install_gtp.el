@@ -1,7 +1,8 @@
 (defun my-install ()
+  "下の一覧のパッケージのうち、入っていないものを入れる。"
   (interactive)
 
-  (defvar installing-package-list
+  (let ((installing-package-list
     '(
       ;; Emacs 29 からは同梱されているので、Emacs 28 でだけ入る
       use-package
@@ -24,19 +25,14 @@
       markdown-mode
 
       {{if .allplugins}}
-      flycheck
-
       go-mode
-      js2-mode
       nginx-mode
       php-mode
       rust-mode
-      sql-mode
-      toml-mode
       web-mode
       yaml-mode
       {{end}}
-      ))
+      )))
 
   ;; インストールされていないパッケージのリストを作成
   (let ((not-installed '()))
@@ -48,6 +44,6 @@
     (when not-installed
       (package-refresh-contents)
       (dolist (pkg (reverse not-installed))
-        (condition-case nil
+        (condition-case err
             (package-install pkg)
-          (error nil))))))
+          (error (message "install failed: %s: %s" pkg (error-message-string err)))))))))

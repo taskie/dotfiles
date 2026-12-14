@@ -4,7 +4,10 @@
 (setq message-log-max 10000)
 
 ;; ミニバッファ履歴の保存数を設定
-(setq history-length 1000)
+(setq history-length 3000)
+
+;; ミニバッファ履歴を次の起動に引き継ぐ
+(savehist-mode 1)
 
 ;; キー入力をミニバッファに表示するまでの遅延時間（秒）
 (setq echo-keystrokes 0.1)

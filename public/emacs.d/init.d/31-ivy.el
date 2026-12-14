@@ -13,10 +13,8 @@
   ;; `ivy-switch-buffer' (C-x b) のリストに recent files と bookmark を含める
   (setq ivy-use-virtual-buffers t)
   
-  ;; ミニバッファでコマンド発行を認める（再帰的ミニバッファ）
-  (when (setq enable-recursive-minibuffers t)
-    ;; 何回層入ったかプロンプトに数字で表示
-    (minibuffer-depth-indicate-mode 1))
+  ;; 再帰的ミニバッファ（05-mini-buffer.el で有効にしている）に何層入ったかを、プロンプトに数字で表示
+  (minibuffer-depth-indicate-mode 1)
   
   ;; ESC 連打でミニバッファを閉じる
   (define-key ivy-minibuffer-map (kbd "<escape>") 'minibuffer-keyboard-quit)

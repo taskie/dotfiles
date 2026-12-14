@@ -21,8 +21,10 @@
 ;; メニューバー等非表示
 (unless window-system
   (menu-bar-mode -1))
-(when window-system
-  (tool-bar-mode -1)
+;; daemon から開いた GUI のフレームでも消えるよう、window-system ではなく関数の有無で判断する
+(when (fboundp 'tool-bar-mode)
+  (tool-bar-mode -1))
+(when (fboundp 'scroll-bar-mode)
   (scroll-bar-mode -1))
 
 ;; 日付・時刻表示（全角文字が右端に来ないよう英語表記で）

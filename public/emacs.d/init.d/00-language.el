@@ -12,8 +12,5 @@
 ;; 端末（ターミナル）との入出力に使用する文字コードを UTF-8 に設定
 (set-terminal-coding-system 'utf-8)
 
-;; ファイル保存時のデフォルト文字コードを UTF-8 に設定
-(set-buffer-file-coding-system 'utf-8)
-
 ;; ファイルを開く際の文字コード自動判定で UTF-8 を最優先に設定
 (prefer-coding-system 'utf-8)

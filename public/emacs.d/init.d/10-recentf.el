@@ -8,7 +8,4 @@
   (setq recentf-auto-cleanup 10)
   (setq recentf-auto-save-timer
         (run-with-idle-timer 300 t 'recentf-save-list))
-  (recentf-mode 1)
-
-  (savehist-mode 1)
-  (setq history-length 3000))
+  (recentf-mode 1))
