@@ -45,8 +45,9 @@ export PATH="${HOME}/.poetry/bin:${PATH}"
 
 # .local/bin
 export PATH="${HOME}/.local/bin:${PATH}"
-export LD_LIBRARY_PATH="${HOME}/.local/lib64:${HOME}/.local/lib:${LD_LIBRARY_PATH}"
-export PKG_CONFIG_PATH="${HOME}/.local/lib64/pkgconfig:${HOME}/.local/lib/pkgconfig:${PKG_CONFIG_PATH}"
+# 元の値が空のときに末尾を空要素にしない（ld.so は空要素をカレントディレクトリとして扱う）
+export LD_LIBRARY_PATH="${HOME}/.local/lib64:${HOME}/.local/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+export PKG_CONFIG_PATH="${HOME}/.local/lib64/pkgconfig:${HOME}/.local/lib/pkgconfig${PKG_CONFIG_PATH:+:${PKG_CONFIG_PATH}}"
 
 {{if .mise}}
 export PATH="${HOME}/.local/share/mise/shims:${PATH}"

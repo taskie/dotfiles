@@ -15,8 +15,4 @@ zstyle ':completion:*' recent-dirs-insert both
 # http://yonchu.hatenablog.com/entry/20120507/1336409280
 function chpwd() {
     ls_abbrev || :
-    if [[ -n $TMUX ]]; then
-        local wname="`basename \"\`pwd\`\"`"
-        tmux rename-window "$wname"
-    fi
 }

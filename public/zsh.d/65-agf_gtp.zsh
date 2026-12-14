@@ -10,9 +10,9 @@ function agf() {
             | "$FILTER" --ansi --query "$LBUFFER" \
             | awk -F : '{print "+" $2 " " $1}'
     )"
-    if (( $? == 0 )) && [[ -n $list ]]; then
+    if [[ -n $list ]]; then
         printf '%s\n' "$list" >&2
-        printf '%s\n' "$list" | xargs -r ${=EDITOR}
+        printf '%s\n' "$list" | xargs -r -o ${=EDITOR}
     fi
 }
 {{end}}
@@ -37,9 +37,9 @@ function rgf() {
             | awk -F : '{print "+" $2 " " $1}'
     )"
 {{end}}
-    if (( $? == 0 )) && [[ -n $list ]]; then
+    if [[ -n $list ]]; then
         printf '%s\n' "$list" >&2
-        printf '%s\n' "$list" | xargs -r ${=EDITOR}
+        printf '%s\n' "$list" | xargs -r -o ${=EDITOR}
     fi
 }
 alias s=rgf

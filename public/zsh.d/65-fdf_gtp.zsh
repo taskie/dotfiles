@@ -5,7 +5,7 @@ function cdf() {
         fd --color always -t d $@ \
             | "$FILTER" --ansi --query "$LBUFFER"
     )
-    if (( $? == 0 )) && [[ -n $list ]]; then
+    if [[ -n $list ]]; then
         cd "$list"
     fi
 }
@@ -17,9 +17,9 @@ function fdf() {
         fd --color always -t f $@ \
             | "$FILTER" --ansi --query "$LBUFFER"
     )
-    if (( $? == 0 )) && [[ -n $list ]]; then
+    if [[ -n $list ]]; then
         printf '%s\n' "$list" >&2
-        printf '%s\n' "$list" | xargs -r ${=EDITOR}
+        printf '%s\n' "$list" | xargs -r -o ${=EDITOR}
     fi
 }
 alias z=fdf
