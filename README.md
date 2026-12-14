@@ -12,7 +12,7 @@
 2. edit entry.yml or `echo '{}' > entry.yml`
 3. `./sync.sh`
 
-`sync.sh` writes the tags it can detect (the OS, the Linux distribution from `/etc/os-release`, and WSL with its distribution name) to `entry.auto.yml`. `entry.yml` is merged after it, so it can add to or override those tags.
+`sync.sh` writes the tags it can detect (the OS, the Linux distribution from `/etc/os-release`, WSL with its distribution name, and on WSL the Windows user profile directory as `wsl_userprofile`) to `entry.auto.yml`. `entry.yml` is merged after it, so it can add to or override those tags.
 
 ## usage (for me...)
 

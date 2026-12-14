@@ -24,7 +24,7 @@ log_fatal () {
 # Writes the tags that the host tells by itself: the OS, the Linux distribution and WSL.
 # polkadot.yml merges entry.yml after entry.auto.yml, so entry.yml can add to or override them.
 write_entry_auto () {
-    local os='' ids='' name tags='' wsl_name='' file
+    local os='' ids='' name tags='' wsl_name='' wsl_userprofile='' file
     case "$(uname -s)" in
         Linux) os=linux ;;
         Darwin) os=mac ;;
@@ -51,6 +51,16 @@ write_entry_auto () {
             if [ -z "$wsl_name" ]; then
                 log "entry.auto.yml: the WSL distribution name is unknown, so the wsl tag is left out."
             fi
+            # Without wsl_userprofile, every shell runs cmd.exe to find USERPROFILE (sh.d/01-export_wsl_gtp.sh).
+            if [ -n "$wsl_name" ] && type wslpath >/dev/null 2>&1; then
+                wsl_userprofile="$(cd / && /mnt/c/WINDOWS/system32/cmd.exe /c 'SET /P X=%USERPROFILE%<NUL' 2>/dev/null | tr -d '\r')" || wsl_userprofile=''
+                if [ -n "$wsl_userprofile" ]; then
+                    wsl_userprofile="$(wslpath "$wsl_userprofile" 2>/dev/null)" || wsl_userprofile=''
+                fi
+                if [ -z "$wsl_userprofile" ]; then
+                    log "entry.auto.yml: USERPROFILE is unknown, so wsl_userprofile is left out."
+                fi
+            fi
         fi
     fi
     # A tag is part of fragment file names, so it cannot hold '_'. YAML rejects duplicate keys.
@@ -71,9 +81,12 @@ write_entry_auto () {
         if [ -n "$wsl_name" ]; then
             println "wsl: '${wsl_name//\'/\'\'}'"
         fi
+        if [ -n "$wsl_userprofile" ]; then
+            println "wsl_userprofile: '${wsl_userprofile//\'/\'\'}'"
+        fi
     } > entry.auto.yml.tmp
     mv entry.auto.yml.tmp entry.auto.yml
-    log "entry.auto.yml: ${tags}${wsl_name:+ wsl=$wsl_name}"
+    log "entry.auto.yml: ${tags}${wsl_name:+ wsl=$wsl_name}${wsl_userprofile:+ wsl_userprofile}"
 }
 
 while getopts flns OPT; do
